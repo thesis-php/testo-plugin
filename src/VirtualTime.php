@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Thesis\TestoPlugin\AsyncX;
+namespace Thesis\TestoPlugin;
 
 use Testo\Pipeline\Attribute\FallbackInterceptor;
 use Testo\Pipeline\Attribute\Interceptable;
-use Thesis\TestoPlugin\AsyncX\Internal\EventLoopInterceptor;
+use Thesis\TestoPlugin\Internal\EventLoopInterceptor;
 
 /**
- * Runs the test, its hooks included, on the loop’s virtual clock: see `Thesis\AsyncX\virtualTime()`.
+ * Runs the test, its hooks included, on the loop’s virtual clock: see `Thesis\Async\virtualTime()`.
  * On a class, the attribute applies to every test.
  * For a whole suite, see {@see VirtualTimePlugin}.
  *

@@ -9,11 +9,13 @@ use Testo\Core\Context\TestInfo;
 use Testo\Core\Context\TestResult;
 use Testo\Core\Log\Level;
 use Testo\Pipeline\Middleware\TestRunInterceptor;
+use function Thesis\Async\randomizeSchedule;
+use function Thesis\Async\virtualTime;
 
 /**
  * @internal
  */
-abstract readonly class SeededVirtualTimeInterceptor implements TestRunInterceptor
+final readonly class VirtualTimeInterceptor implements TestRunInterceptor
 {
     public const string SEED = 'THESIS_SEED';
     public const string CHANNEL = 'virtual-time';
@@ -23,12 +25,12 @@ abstract readonly class SeededVirtualTimeInterceptor implements TestRunIntercept
     ) {}
 
     #[\Override]
-    final public function runTest(TestInfo $info, callable $next): TestResult
+    public function runTest(TestInfo $info, callable $next): TestResult
     {
         $seed = self::seed();
 
         try {
-            $result = static::runOnClock(static fn() => $next($info), $seed);
+            $result = randomizeSchedule(static fn() => virtualTime(static fn() => $next($info)), $seed);
         } catch (\Throwable $error) {
             $this->tell($seed);
 
@@ -41,11 +43,6 @@ abstract readonly class SeededVirtualTimeInterceptor implements TestRunIntercept
 
         return $result;
     }
-
-    /**
-     * @param callable(): TestResult $body
-     */
-    abstract protected static function runOnClock(callable $body, int $seed): TestResult;
 
     private static function seed(): int
     {

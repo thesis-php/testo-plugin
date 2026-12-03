@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Thesis\TestoPlugin\AsyncX\Internal;
+namespace Thesis\TestoPlugin\Internal;
 
 use Testo\Core\Context\TestInfo;
 use Testo\Core\Context\TestResult;
@@ -10,10 +10,10 @@ use Testo\Pipeline\Attribute\Interceptable;
 use Testo\Pipeline\Attribute\InterceptorOptions;
 use Testo\Pipeline\Middleware\TestRunInterceptor;
 use Testo\Pipeline\Policy\ConflictPolicy;
-use Thesis\TestoPlugin\AsyncX\EventLoop;
-use Thesis\TestoPlugin\AsyncX\VirtualTime;
-use function Thesis\AsyncX\async;
-use function Thesis\AsyncX\virtualTime;
+use Thesis\TestoPlugin\EventLoop;
+use Thesis\TestoPlugin\VirtualTime;
+use function Thesis\Async\async;
+use function Thesis\Async\virtualTime;
 
 /**
  * The loop owns the fiber of the test, so it is inner to the guards of Testo that keep the state of a test
